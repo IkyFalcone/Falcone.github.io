@@ -1,0 +1,1502 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth ;
+}
+
+body {
+    scroll-behavior: smooth;
+}
+
+section {
+    width: 100%;
+    height: auto;
+}
+
+.sec1 {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("aset/IMG_20260315_125531.jpg");
+    position: relative;
+}
+
+
+
+.maintt {
+    font-size: 6.2em;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    padding: 0 15px;
+    animation: gerak 8s infinite ease-in-out;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    z-index: 1;
+}
+
+.overly {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 100;
+}
+
+/* Navigation Styles */
+.her {
+    color: white;
+    position: absolute;
+    top: 15px;
+    left: 5%;
+    list-style: none;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 24px;
+    z-index: 2;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+nav {
+    position: fixed;
+    top: 5px;
+    right: 40px;
+    z-index: 1000;
+    transition: all 0.4s ease;
+    padding: 15px;
+}
+
+nav.blur {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 15px 25px;
+    border-radius: 10px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    position: relative;
+    font-family: Arial, Helvetica, sans-serif;
+    padding-bottom: 5px;
+    font-size: 16px;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #f0f0f0;
+}
+
+nav a.active {
+    font-weight: bold;
+}
+
+nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: width 0.3s ease;
+}
+
+nav a.active:hover::after {
+    width: 100%;
+}
+
+/* Animation */
+@keyframes gerak {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
+/* Hanya menambahkan media queries untuk mobile tanpa mengubah kode asli */
+
+/* Tablet (768px - 1024px) */
+@media screen and (max-width: 1024px) and (min-width: 769px) {
+    .maintt {
+        font-size: 5.5em;
+    }
+    
+    nav {
+        right: 30px;
+        padding: 12px;
+    }
+    
+    nav ul {
+        gap: 18px;
+    }
+    
+    .her {
+        font-size: 22px;
+    }
+}
+
+/* Tablet (max-width: 768px) */
+@media screen and (max-width: 768px) {
+    .maintt {
+        font-size: 4.5em;
+        padding: 0 20px;
+    }
+    
+    .her {
+        font-size: 20px;
+        top: 12px;
+        left: 4%;
+    }
+    
+    nav {
+        right: 20px;
+        top: 8px;
+        padding: 10px;
+    }
+    
+    nav ul {
+        gap: 15px;
+    }
+    
+    nav a {
+        font-size: 14px;
+    }
+    
+    nav.blur {
+        padding: 10px 20px;
+    }
+}
+
+/* Mobile Landscape (max-width: 640px) */
+@media screen and (max-width: 640px) and (orientation: landscape) {
+    .sec1, .sec2 {
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .maintt {
+        font-size: 3.5em;
+        padding: 20px;
+    }
+}
+
+/* Mobile (max-width: 480px) */
+@media screen and (max-width: 480px) {
+    .maintt {
+        font-size: 3em;
+        padding: 0 15px;
+        animation: gerak 6s infinite ease-in-out;
+    }
+    
+    .her {
+        font-size: 18px;
+        top: 10px;
+        left: 3%;
+    }
+    
+    nav {
+        right: 15px;
+        top: 8px;
+        padding: 8px;
+    }
+    
+    nav ul {
+        gap: 12px;
+    }
+    
+    nav a {
+        font-size: 13px;
+        padding-bottom: 3px;
+    }
+    
+    nav.blur {
+        padding: 8px 15px;
+    }
+    
+    /* Optimasi untuk teks di mobile */
+    .maintt {
+        line-height: 1.2;
+        word-break: break-word;
+    }
+}
+
+/* Mobile Small (max-width: 375px) */
+@media screen and (max-width: 375px) {
+    .maintt {
+        font-size: 2.5em;
+    }
+    
+    .her {
+        font-size: 16px;
+        top: 8px;
+    }
+    
+    nav {
+        right: 12px;
+        top: 6px;
+        padding: 6px;
+    }
+    
+    nav ul {
+        gap: 10px;
+    }
+    
+    nav a {
+        font-size: 12px;
+    }
+    
+    nav.blur {
+        padding: 6px 12px;
+    }
+}
+
+/* Mobile Extra Small (max-width: 320px) */
+@media screen and (max-width: 320px) {
+    .maintt {
+        font-size: 2.2em;
+        padding: 0 10px;
+    }
+    
+    .her {
+        font-size: 15px;
+        top: 6px;
+        left: 3%;
+    }
+    
+    nav {
+        right: 8px;
+        top: 5px;
+        padding: 5px;
+    }
+    
+    nav ul {
+        gap: 8px;
+    }
+    
+    nav a {
+        font-size: 11px;
+    }
+    
+    nav.blur {
+        padding: 5px 10px;
+    }
+}
+
+/* Ultra Small Devices (max-width: 280px) */
+@media screen and (max-width: 280px) {
+    .maintt {
+        font-size: 1.8em;
+    }
+    
+    .her {
+        font-size: 14px;
+        top: 5px;
+        left: 2%;
+    }
+    
+    nav {
+        right: 5px;
+        top: 5px;
+        padding: 4px;
+    }
+    
+    nav ul {
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+    
+    nav a {
+        font-size: 10px;
+        padding-bottom: 2px;
+    }
+    
+    nav.blur {
+        padding: 4px 8px;
+    }
+}
+
+/* Landscape mode untuk semua mobile */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    .sec1, .sec2 {
+        min-height: 500px;
+        height: auto;
+    }
+    
+    .maintt {
+        font-size: 2.5em;
+        margin: 20px 0;
+    }
+    
+    .her {
+        top: 5px;
+    }
+    
+    nav {
+        top: 3px;
+    }
+}
+
+/* Touch optimization untuk mobile */
+@media (hover: none) and (pointer: coarse) {
+    nav a {
+        padding: 8px 5px; /* Memperbesar area sentuh */
+    }
+    
+    nav ul {
+        gap: 15px;
+    }
+}
+
+/* High resolution mobile screens */
+@media screen and (min-width: 320px) and (max-width: 480px) and (-webkit-min-device-pixel-ratio: 2) {
+    .maintt {
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+    }
+    
+    nav a {
+        font-weight: 600; /* Lebih tebal untuk layar retina */
+    }
+}
+
+body{
+  margin:0;
+  background:#1f1f1f;
+  font-family:Arial;
+  color:white;
+}
+
+.about{
+  padding:100px 10%;
+}
+
+.about-container{
+  display:flex;
+  gap:50px;
+  align-items:center;
+}
+
+.about-left{
+  flex:1;
+}
+
+.about-left h2{
+  font-size:60px;
+  opacity:0.1;
+  position:absolute;
+}
+
+.about-mid{
+  flex:1;
+}
+
+.about-mid ul{
+  list-style:none;
+  padding:0;
+}
+
+.about-mid li{
+  margin:20px 0;
+}
+
+.about-right{
+  flex:1;
+}
+
+.about-right img{
+  width: 70%;
+  border-radius:5px;
+}   
+
+/* ===== SECTION 2 - ABOUT ===== */
+.sec2 {
+    height: 60vh; /* Default untuk desktop */
+    min-height: 500px; /* Minimum height */
+    background: #1f1f1f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 40px 0;
+}
+
+.about {
+    padding: 40px 10%;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.about-container {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Left Section - Title */
+.about-left {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+}
+
+.about-left h2 {
+    font-size: 80px;
+    opacity: 0.1;
+    margin: 0;
+    line-height: 1;
+    font-weight: bold;
+    white-space: nowrap;
+    position: relative;
+    transform: rotate(-90deg) translateX(-50%);
+    transform-origin: left top;
+    left: 0;
+    top: 50%;
+    font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+}
+
+/* Middle Section - Content */
+.about-mid {
+    flex: 2;
+    min-width: 300px;
+}
+
+.about-left h3 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+}
+
+.about-left h3::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: #4CAF50;
+    border-radius: 2px;
+}
+
+.about-mid ul {
+    list-style: none;
+    padding: 0;
+}
+.about-mid h4{
+   font-size: 2.3em;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.about-mid li {
+    margin: 20px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #e0e0e0;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.about-mid li strong {
+    color: #4CAF50;
+    min-width: 100px;
+    font-size: 18px;
+}
+
+.about-mid li span {
+    flex: 1;
+}
+
+/* Right Section - Image */
+.about-right {
+    flex: 1.5;
+    min-width: 280px;
+    display: flex;
+    justify-content: center;
+}
+
+.about-right img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.about-right img:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+    border-color: #4CAF50;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Large Desktop */
+@media screen and (max-width: 1200px) {
+    .sec2 {
+        height: 65vh; /* Sedikit lebih besar untuk layar sedang */
+    }
+    
+    .about {
+        padding: 35px 8%;
+    }
+    
+    .about-left h2 {
+        font-size: 70px;
+    }
+}
+
+/* Tablet Landscape */
+@media screen and (max-width: 992px) {
+    .sec2 {
+        height: 70vh; /* Mulai membesar untuk tablet */
+    }
+    
+    .about-container {
+        gap: 40px;
+    }
+    
+    .about-left h2 {
+        font-size: 60px;
+        transform: rotate(-90deg) translateX(-40%);
+    }
+}
+
+/* Tablet - Mulai transisi ke mobile */
+@media screen and (max-width: 768px) {
+    .sec2 {
+        height: 85vh; /* Transisi ke mobile */
+        padding: 50px 0;
+    }
+    
+    .about {
+        padding: 30px 6%;
+    }
+    
+    .about-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .about-left {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .about-left h2 {
+        font-size: 50px;
+        opacity: 0.2;
+        transform: none;
+        white-space: normal;
+        position: relative;
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+    
+    .about-mid {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .about-mid h3 {
+        font-size: 28px;
+    }
+    
+    .about-mid h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .about-mid li {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+    }
+    
+    .about-mid li strong {
+        min-width: auto;
+    }
+}
+
+/* Mobile - Height 100vh sesuai permintaan */
+@media screen and (max-width: 600px) {
+    .sec2 {
+        height: 100vh; /* Full height untuk mobile */
+        min-height: 600px; /* Minimum height untuk konten */
+        padding: 30px 0;
+    }
+    
+    .about {
+        padding: 25px 5%;
+    }
+    
+    .about-left h2 {
+        font-size: 45px;
+    }
+    
+    .about-mid h3 {
+        font-size: 26px;
+        margin-bottom: 25px;
+    }
+    
+    .about-mid li {
+        margin: 18px 0;
+        font-size: 16px;
+    }
+    
+    .about-mid li strong {
+        font-size: 17px;
+    }
+    
+    .about-right img {
+        max-width: 280px;
+    }
+}
+
+/* Mobile Small */
+@media screen and (max-width: 480px) {
+    .sec2 {
+        height: 100vh;
+        min-height: 550px;
+    }
+    
+    .about {
+        padding: 20px 4%;
+    }
+    
+    .about-left h2 {
+        font-size: 40px;
+    }
+    
+    .about-mid h3 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+    
+    .about-mid li {
+        margin: 15px 0;
+        font-size: 15px;
+    }
+    
+    .about-mid li strong {
+        font-size: 16px;
+    }
+    
+    .about-right img {
+        max-width: 240px;
+    }
+}
+
+/* Mobile Extra Small */
+@media screen and (max-width: 375px) {
+    .sec2 {
+        height: 100vh;
+        min-height: 500px;
+    }
+    
+    .about-left h2 {
+        font-size: 35px;
+    }
+    
+    .about-mid h3 {
+        font-size: 22px;
+    }
+    
+    .about-mid li {
+        font-size: 14px;
+    }
+    
+    .about-right img {
+        max-width: 200px;
+    }
+}
+
+/* Untuk layar sangat kecil */
+@media screen and (max-width: 320px) {
+    .sec2 {
+        height: 100vh;
+        min-height: 480px;
+    }
+    
+    .about-left h2 {
+        font-size: 30px;
+    }
+    
+    .about-mid h3 {
+        font-size: 20px;
+    }
+    
+    .about-mid li {
+        font-size: 13px;
+    }
+}
+
+/* Landscape mode untuk mobile */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .sec2 {
+        height: auto;
+        min-height: 100vh;
+        padding: 40px 0;
+    }
+    
+    .about-container {
+        gap: 25px;
+    }
+    
+    .about-right img {
+        max-width: 200px;
+    }
+}
+
+/* Touch optimization untuk mobile */
+@media (hover: none) and (pointer: coarse) {
+    .about-right img:hover {
+        transform: none;
+    }
+}
+
+/* High resolution screens */
+@media screen and (min-width: 1920px) {
+    .sec2 {
+        height: 60vh; /* Tetap 60vh untuk 4K */
+    }
+    
+    .about {
+        max-width: 1600px;
+    }
+    
+    .about-left h2 {
+        font-size: 100px;
+    }
+}
+
+.sec3{
+    height: 100vh;
+    background: #000;
+}
+
+
+/* ===== SECTION 3 - EXPLANATION ===== */
+.sec3 {
+    min-height: 100vh;
+    height: auto;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 100px 0;
+    overflow: hidden;
+}
+
+/* Background effect */
+.sec3::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 235, 200, 0.03) 0%, transparent 50%);
+    animation: rotate 30s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.sec3 > div {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Main Title */
+.sec3 h1 {
+    font-size: 5em;
+    text-align: center;
+    color: transparent;
+    -webkit-text-stroke: 2px #F5DEB3; /* Cream color */
+    text-stroke: 2px #F5DEB3;
+    margin-bottom: 60px;
+    font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    position: relative;
+    animation: fadeInDown 1s ease;
+}
+
+.sec3 h1::after {
+    content: 'EXPLANATION';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #F5DEB3; /* Cream color */
+    opacity: 0.1;
+    font-size: 1.2em;
+    white-space: nowrap;
+    z-index: -1;
+}
+
+/* Card Container */
+.sec3 .cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Individual Card */
+.sec3 .card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(245, 222, 179, 0.2); /* Cream with opacity */
+    border-radius: 20px;
+    padding: 35px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 1s ease;
+    animation-fill-mode: both;
+}
+
+/* Card animations */
+.sec3 .card:nth-child(1) { animation-delay: 0.1s; }
+.sec3 .card:nth-child(2) { animation-delay: 0.3s; }
+.sec3 .card:nth-child(3) { animation-delay: 0.5s; }
+.sec3 .card:nth-child(4) { animation-delay: 0.7s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card hover effect */
+.sec3 .card:hover {
+    transform: translateY(-10px);
+    border-color: #F5DEB3; /* Cream */
+    box-shadow: 0 20px 40px rgba(245, 222, 179, 0.2); /* Cream shadow */
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Card shine effect */
+.sec3 .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(245, 222, 179, 0.1), transparent); /* Cream shine */
+    transition: left 0.7s ease;
+}
+
+.sec3 .card:hover::before {
+    left: 100%;
+}
+p{
+    font-family: unset;
+}
+/* Card icon */
+.sec3 .card-icon {
+    font-size: 3em;
+    margin-bottom: 20px;
+    display: inline-block;
+    background: rgba(245, 222, 179, 0.1); /* Cream background */
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    text-align: center;
+    border-radius: 50%;
+    border: 2px solid #F5DEB3; /* Cream border */
+    color: #F5DEB3; /* Cream color */
+}
+
+/* Card title */
+.sec3 .card h3 {
+    font-size: 2em;
+    color: #F5DEB3; /* Cream */
+    margin-bottom: 20px;
+    font-family: 'Arial', sans-serif;
+    position: relative;
+    display: inline-block;
+}
+
+.sec3 .card h3::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #F5DEB3; /* Cream */
+    transition: width 0.3s ease;
+}
+
+.sec3 .card:hover h3::after {
+    width: 100%;
+}
+
+/* Card text */
+.sec3 .card p {
+    color: #e0e0e0;
+    line-height: 1.8;
+    font-size: 1rem;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', sans-serif;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.sec3 .card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Highlight dalam teks */
+.sec3 .card p strong {
+    color: #F5DEB3; /* Cream */
+    font-weight: bold;
+}
+
+/* Emoji styling */
+.sec3 .card .emoji {
+    font-size: 1.2em;
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* Decorative elements */
+.sec3 .floating-shapes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sec3 .shape {
+    position: absolute;
+    background: rgba(245, 222, 179, 0.05); /* Cream shapes */
+    border-radius: 50%;
+    animation: float 6s infinite ease-in-out;
+}
+
+.sec3 .shape:nth-child(1) {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    right: -100px;
+    animation-delay: 0s;
+}
+
+.sec3 .shape:nth-child(2) {
+    width: 200px;
+    height: 200px;
+    bottom: -50px;
+    left: -50px;
+    animation-delay: 2s;
+}
+
+.sec3 .shape:nth-child(3) {
+    width: 150px;
+    height: 150px;
+    top: 50%;
+    right: 10%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet Landscape */
+@media screen and (max-width: 992px) {
+    .sec3 {
+        padding: 80px 0;
+    }
+    
+    .sec3 h1 {
+        font-size: 4em;
+        margin-bottom: 40px;
+        -webkit-text-stroke: 1.5px #F5DEB3;
+    }
+    
+    .sec3 .cards-container {
+        gap: 25px;
+    }
+    
+    .sec3 .card {
+        padding: 30px;
+    }
+    
+    .sec3 .card h3 {
+        font-size: 1.8em;
+    }
+}
+
+/* Tablet */
+@media screen and (max-width: 768px) {
+    .sec3 {
+        padding: 60px 0;
+    }
+    
+    .sec3 h1 {
+        font-size: 3.5em;
+        -webkit-text-stroke: 1.5px #F5DEB3;
+    }
+    
+    .sec3 .cards-container {
+        grid-template-columns: 1fr; /* Menjadi 1 kolom di tablet */
+        gap: 25px;
+    }
+    
+    .sec3 .card {
+        padding: 30px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .sec3 .card-icon {
+        width: 60px;
+        height: 60px;
+        line-height: 60px;
+        font-size: 2.5em;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+    .sec3 {
+        padding: 50px 0;
+    }
+    
+    .sec3 h1 {
+        font-size: 2.5em;
+        -webkit-text-stroke: 1px #F5DEB3;
+        letter-spacing: 3px;
+        margin-bottom: 30px;
+    }
+    
+    .sec3 h1::after {
+        font-size: 0.8em;
+        opacity: 0.05;
+    }
+    
+    .sec3 .cards-container {
+        gap: 20px;
+    }
+    
+    .sec3 .card {
+        padding: 25px;
+    }
+    
+    .sec3 .card-icon {
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+        font-size: 2em;
+        margin-bottom: 15px;
+    }
+    
+    .sec3 .card h3 {
+        font-size: 1.6em;
+        margin-bottom: 15px;
+    }
+    
+    .sec3 .card p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    /* Sembunyikan shape di mobile kecil */
+    .sec3 .shape {
+        opacity: 0.3;
+    }
+}
+
+/* Mobile Small */
+@media screen and (max-width: 375px) {
+    .sec3 h1 {
+        font-size: 2.2em;
+    }
+    
+    .sec3 .card {
+        padding: 20px;
+    }
+    
+    .sec3 .card h3 {
+        font-size: 1.4em;
+    }
+    
+    .sec3 .card p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Landscape mode */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .sec3 {
+        padding: 40px 0;
+    }
+    
+    .sec3 .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .sec3 .card {
+        padding: 20px;
+    }
+    
+    .sec3 .card-icon {
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        font-size: 1.5em;
+    }
+}
+
+/* ===== SECTION COPYRIGHT ===== */
+.copyright {
+    width: 100%;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    border-top: 1px solid rgba(245, 222, 179, 0.2);
+    padding: 30px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative line */
+.copyright::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(245, 222, 179, 0.5), 
+        rgba(245, 222, 179, 0.8),
+        rgba(245, 222, 179, 0.5), 
+        transparent
+    );
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.copyright-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Left section - Logo/Name */
+.copyright-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.copyright-logo {
+    font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+    font-size: 24px;
+    color: #F5DEB3;
+    letter-spacing: 2px;
+    position: relative;
+    padding-right: 15px;
+    border-right: 2px solid rgba(245, 222, 179, 0.3);
+}
+
+.copyright-logo span {
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-left: 10px;
+    opacity: 0.7;
+}
+
+/* Middle section - Copyright text */
+.copyright-middle {
+    text-align: center;
+}
+
+.copyright-middle p {
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.copyright-middle .fa-copyright {
+    color: #F5DEB3;
+    margin: 0 5px;
+    font-size: 14px;
+}
+
+.copyright-middle strong {
+    color: #F5DEB3;
+    font-weight: bold;
+    position: relative;
+    display: inline-block;
+}
+
+.copyright-middle strong::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #F5DEB3;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.copyright-middle strong:hover::after {
+    transform: scaleX(1);
+}
+
+/* Right section - Social media / Year */
+.copyright-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.copyright-year {
+    background: rgba(245, 222, 179, 0.1);
+    padding: 8px 15px;
+    border-radius: 30px;
+    border: 1px solid rgba(245, 222, 179, 0.2);
+    color: #F5DEB3;
+    font-family: 'Arial', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.copyright-year:hover {
+    background: rgba(245, 222, 179, 0.2);
+    border-color: #F5DEB3;
+    transform: translateY(-2px);
+}
+
+.copyright-social {
+    display: flex;
+    gap: 15px;
+}
+
+.copyright-social a {
+    color: #e0e0e0;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(245, 222, 179, 0.2);
+    text-decoration: none;
+}
+
+.copyright-social a:hover {
+    color: #F5DEB3;
+    background: rgba(245, 222, 179, 0.1);
+    border-color: #F5DEB3;
+    transform: translateY(-3px);
+}
+
+/* Floating hearts/bintang dekoratif */
+.copyright .floating-heart {
+    position: absolute;
+    color: rgba(245, 222, 179, 0.1);
+    font-size: 12px;
+    animation: floatHeart 4s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes floatHeart {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg); 
+        opacity: 0.1;
+    }
+    50% { 
+        transform: translateY(-10px) rotate(10deg); 
+        opacity: 0.3;
+    }
+}
+
+.copyright .floating-heart:nth-child(1) { left: 5%; top: 20%; animation-delay: 0s; }
+.copyright .floating-heart:nth-child(2) { right: 8%; top: 40%; animation-delay: 1s; }
+.copyright .floating-heart:nth-child(3) { left: 10%; bottom: 30%; animation-delay: 2s; }
+.copyright .floating-heart:nth-child(4) { right: 15%; bottom: 20%; animation-delay: 3s; }
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet */
+@media screen and (max-width: 768px) {
+    .copyright-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .copyright-left {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .copyright-logo {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 2px solid rgba(245, 222, 179, 0.3);
+        padding-bottom: 10px;
+    }
+    
+    .copyright-logo span {
+        display: block;
+        margin-left: 0;
+        margin-top: 5px;
+    }
+    
+    .copyright-middle {
+        width: 100%;
+    }
+    
+    .copyright-middle p {
+        font-size: 15px;
+    }
+    
+    .copyright-right {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+    .copyright {
+        padding: 25px 0;
+    }
+    
+    .copyright-container {
+        padding: 0 15px;
+    }
+    
+    .copyright-logo {
+        font-size: 20px;
+    }
+    
+    .copyright-middle p {
+        font-size: 14px;
+    }
+    
+    .copyright-year {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .copyright-social {
+        gap: 10px;
+    }
+    
+    .copyright-social a {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+    
+    .copyright .floating-heart {
+        display: none; /* Sembunyikan di mobile agar tidak terlalu ramai */
+    }
+}
+
+/* Mobile Small */
+@media screen and (max-width: 320px) {
+    .copyright-middle p {
+        font-size: 12px;
+    }
+    
+    .copyright-logo {
+        font-size: 18px;
+    }
+    
+    .copyright-logo span {
+        font-size: 12px;
+    }
+}
